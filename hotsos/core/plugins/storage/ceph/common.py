@@ -4,7 +4,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, UTC
 from dataclasses import dataclass, field
 from functools import cached_property
 
@@ -251,7 +251,8 @@ class CephChecks(StorageBase):
             return None
 
         eol = CEPH_EOL_INFO[self.release_name]
-        today = datetime.utcfromtimestamp(int(CLIHelper().date()))
+        timestamp = int(CLIHelper().date())
+        today = datetime.fromtimestamp(timestamp, UTC)
         delta = (eol - today).days
         return delta
 

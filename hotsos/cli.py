@@ -138,7 +138,7 @@ def get_defs_path():
     defs = os.path.join(get_hotsos_root(), 'defs')
     if not os.path.isdir(defs):
         # pypi
-        with resources.path('hotsos', 'defs') as path:
+        with resources.files('hotsos').joinpath('defs') as path:
             defs = path
 
     if not os.path.isdir(defs):
@@ -158,7 +158,7 @@ def get_templates_path():
     # source
     templates = os.path.join(get_hotsos_root(), 'templates')
     if not os.path.isdir(templates):
-        with resources.path('hotsos', 'templates') as path:
+        with resources.files('hotsos').joinpath('templates') as path:
             templates = path
 
     if not os.path.isdir(templates):

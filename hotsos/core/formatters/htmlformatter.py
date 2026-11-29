@@ -1,7 +1,7 @@
 import os
 import re
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, UTC
 
 from jinja2 import FileSystemLoader, Environment
 from hotsos.core.config import HotSOSConfig
@@ -947,7 +947,8 @@ class HTMLFormatter:
         hostname = data.get('system', {}).get('hostname', '')
         content = self.render({
             'hostname': hostname,
-            'generated_at': datetime.utcnow().strftime('%Y-%m-%d %H:%M:%SZ'),
+            'generated_at':
+            datetime.now(UTC).strftime('%Y-%m-%d %H:%M:%SZ'),
             'sections': sections,
             'findings': findings,
             'finding_groups': self._group_findings(findings),

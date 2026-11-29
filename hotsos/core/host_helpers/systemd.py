@@ -1,7 +1,7 @@
 import glob
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timezone, UTC
 from functools import cached_property
 
 import dateutil
@@ -42,8 +42,8 @@ class SystemdService():
         def fetch():
             for zone in pytz.common_timezones:
                 try:
-                    tzdate = pytz.timezone(zone).localize(datetime.utcnow(),
-                                                          is_dst=None)
+                    tzdate = pytz.timezone(zone).localize(
+                        datetime.now(UTC), is_dst=None)
                 except pytz.NonExistentTimeError:
                     pass
                 else:

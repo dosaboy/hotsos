@@ -490,6 +490,8 @@ class BaseTestCase(unittest.TestCase):
     def setUp(self):
         self.maxDiff = None  # pylint: disable=invalid-name
         # ensure locale consistency wherever tests are run
+        import warnings
+        warnings.simplefilter("always")
         os.environ["LANG"] = 'C.UTF-8'
         os.environ["HOTSOS_DISABLE_AFFINITY"] = 'True'
         # Always reset env globals

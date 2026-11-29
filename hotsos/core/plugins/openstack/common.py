@@ -1,5 +1,5 @@
 import abc
-from datetime import datetime
+from datetime import datetime, UTC
 import os
 import re
 from dataclasses import dataclass
@@ -265,7 +265,8 @@ class OpenstackBase():  # pylint: disable=too-many-instance-attributes
         if self.release_name != 'unknown':
             eol = OST_EOL_INFO.get(self.release_name)
             if eol is not None:
-                today = datetime.utcfromtimestamp(int(CLIHelper().date()))
+                timestamp = int(CLIHelper().date())
+                today = datetime.fromtimestamp(timestamp, UTC)
                 delta = (eol - today).days
                 return delta
 
